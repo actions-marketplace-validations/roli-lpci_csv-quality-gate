@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+- `check --require-structure`, Python `validate_csv(..., require_structure=True)`
+  and the Action input `require-structure: true` check table structure and
+  profile rules in one scan. Structural failures suppress unreliable profile
+  findings. Profile-only validation remains the default.
+- Profile checks retain bounded evidence and distinct duplicate keys instead
+  of storing every record. Small rates and threshold ties now display more
+  accurately. Thresholds and exit codes are unchanged.
+- Unreadable CSV or config files now produce CLI failure receipts even
+  when a read fails after the initial path checks.
+
+## 0.4.0 - 2026-12-15
+
+- Added `structure` and the `csv-table-structure` hook for headered tables
+  without a prescribed schema. The opt-in `--review` prints aggregate counts
+  and commands for synthetic examples. Existing `check` profiles are unchanged.
+
 - The composite GitHub Action now accepts newline-separated `csv-paths` for a
   batch check. `csv-path` remains supported for one file; exactly one path input
   is required. Batch receipts are JSON arrays and retain the CLI's worst-status
